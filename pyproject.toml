@@ -17,3 +17,26 @@ packages = [{include = "v8", from = "src"}]
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "flake8 (>=7.3.0,<8.0.0)",
+    "black (>=26.5.1,<27.0.0)",
+    "mypy (>=2.3.0,<3.0.0)",
+    "pytest (>=9.1.1,<10.0.0)",
+    "pre-commit (>=4.6.1,<5.0.0)"
+]
+
+[tool.black]
+line-length = 88
+target-version = ["py314"]
+exclude = '''
+/(
+.venv
+| build
+| dist
+|.flake8
+|.pre-commit-config.yaml
+|__pycache__/
+)/
+'''
